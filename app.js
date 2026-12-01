@@ -4,6 +4,7 @@ const PENDING_KEY = "foxClothingPilot.v2ui.pending";
 const STORE_NAME = "Big&Tallmen";
 const PHONE = "0545684149";
 const PHONE_DISPLAY = "054-5684149";
+const WHATSAPP = "https://wa.me/972545684149";
 const EMAIL = "michatallmen@gmail.com";
 const ADDRESS = "רחוב היסמין, מושב גני טל";
 
@@ -466,7 +467,7 @@ function footer() {
         </div>
         <div>
           <h3>צור קשר</h3>
-          <p>${ADDRESS}<br>טלפון: <a href="tel:${PHONE}">${PHONE_DISPLAY}</a><br>פקס: 03-6094464<br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+          <p>${ADDRESS}<br>טלפון: <a href="tel:${PHONE}">${PHONE_DISPLAY}</a><br>וואטסאפ: <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">${PHONE_DISPLAY}</a><br>פקס: 03-6094464<br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
           <p style="margin-top:8px"><a href="#/contact">לעמוד צור קשר</a> · <a href="#/admin">ניהול דמו</a></p>
         </div>
       </div>
@@ -967,6 +968,8 @@ function renderContact() {
           <p>החנות מיועדת לגברים בגובה 1.90 מטר ומעלה, או לגברים במידות גדולות. בעל החנות, מיכה פוקס (גובה 2.04 מטר), הקים אותה כדי לתת מענה הולם ללבוש ולהנעלה — בלי להתפשר על סגנון ואיכות.</p>
           <p style="margin-top:14px"><strong>כתובת:</strong> ${ADDRESS}</p>
           <p><strong>טלפון:</strong> <a href="tel:${PHONE}">${PHONE_DISPLAY}</a></p>
+          <p><strong>וואטסאפ:</strong> <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">${PHONE_DISPLAY}</a></p>
+          <p style="margin:12px 0 16px"><a class="btn btn-ghost" href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">שליחת הודעה בוואטסאפ</a></p>
           <p><strong>פקס:</strong> 03-6094464</p>
           <p><strong>דוא״ל:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a></p>
         </div>
