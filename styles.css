@@ -58,17 +58,18 @@ button { cursor: pointer; border: 0; background: none; color: inherit; }
 .header .wrap { width: min(1320px, calc(100% - 16px)); }
 .header-row {
   display: grid;
-  grid-template-columns: 40px 1fr 40px;
+  grid-template-columns: 40px 1fr auto;
   align-items: center;
   min-height: var(--header-h);
   height: auto;
   padding: 10px 0;
 }
+.header-utils { display: flex; align-items: center; justify-self: end; }
 .logo {
   justify-self: center;
   display: flex;
   align-items: center;
-  max-width: calc(100vw - 112px);
+  max-width: calc(100vw - 160px);
 }
 .logo img {
   height: 68px;
@@ -80,7 +81,7 @@ button { cursor: pointer; border: 0; background: none; color: inherit; }
 @media (min-width: 900px) {
   :root { --header-h: 120px; }
   .header .wrap { width: min(1320px, calc(100% - 80px)); }
-  .header-row { grid-template-columns: 44px 1fr 44px; padding: 12px 0; }
+  .header-row { grid-template-columns: 44px 1fr auto; padding: 12px 0; }
   .logo { max-width: none; }
   .logo img { height: 92px; }
 }
@@ -253,8 +254,9 @@ button { cursor: pointer; border: 0; background: none; color: inherit; }
   letter-spacing: 0.08em;
   text-align: center;
   border: 1px solid #fff;
-  background: transparent;
+  background: rgba(0,0,0,.45);
   color: #fff;
+  box-shadow: 0 1px 14px rgba(0,0,0,.28);
 }
 .hero-links a.hero-btn-solid {
   background: #fff;
@@ -284,23 +286,28 @@ button { cursor: pointer; border: 0; background: none; color: inherit; }
   .hero-links a { min-height: 52px; padding: 0 22px; min-width: 10.5rem; }
 }
 
-/* Chapters — COS split */
-.chapters {
-  display: grid;
-}
-@media (min-width: 800px) { .chapters { grid-template-columns: 1fr 1fr; } }
+/* Chapters — stacked in merchandising order */
 .chapter {
+  display: block;
   position: relative;
-  min-height: 62vh;
+  min-height: 54vh;
   overflow: hidden;
   color: #fff;
 }
+.chapter-feature { min-height: 68vh; }
 .chapter img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .chapter-cap {
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,.05) 50%);
+  background: linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,.18) 55%, rgba(0,0,0,.12) 100%);
   display: flex; flex-direction: column; justify-content: flex-end;
   padding: 36px 28px;
+}
+.chapter-tall .chapter-cap {
+  background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.58) 36%, rgba(0,0,0,.22) 100%);
+}
+.chapter-cap h2, .chapter-cap p, .chapter-cap span,
+.band-cap h2, .band-cap p, .band-cap span {
+  text-shadow: 0 1px 16px rgba(0,0,0,.45);
 }
 .chapter h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .chapter p { font-size: 13px; opacity: .9; margin: 6px 0 14px; max-width: 24em; }
@@ -538,7 +545,8 @@ th { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 5
 .footer-grid { display: grid; gap: 32px; }
 .footer-grid h3 { color: var(--ink); font-size: 11px; letter-spacing: .14em; font-weight: 500; margin-bottom: 12px; }
 .footer .logo-foot { height: 56px; width: auto; margin-bottom: 14px; }
-.footer a:hover { color: var(--ink); }
+.footer a { border-bottom: 1px solid var(--line); }
+.footer a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.2fr 1fr 1fr 1fr; } }
 
 .toast {
@@ -584,3 +592,43 @@ th { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 5
 .bag-page-link:hover { color: var(--ink); }
 .line .remove { display: block; }
 .bag .line { align-items: start; }
+
+.size-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.size-bar-label {
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--muted);
+  margin-inline-end: 4px;
+}
+.size-bar-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.size-bar-chips a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  font-size: 13px;
+  letter-spacing: .04em;
+  background: #fff;
+}
+.size-bar-chips a:hover { background: var(--ink); color: #fff; }
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: end;
+  margin: 8px 0 20px;
+}
+.search-form .btn { min-width: 120px; }
+@media (min-width: 800px) {
+  .size-bar { padding: 18px 80px; }
+}

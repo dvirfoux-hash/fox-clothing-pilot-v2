@@ -9,7 +9,7 @@ const EMAIL = "michatallmen@gmail.com";
 const ADDRESS = "רחוב היסמין, מושב גני טל";
 
 const SIZES = {
-  shoes: ["47", "48", "49", "50", "51", "52", "53"],
+  shoes: ["48", "49", "50", "51", "52", "53"],
   bigTops: ["XL", "2XL", "3XL", "4XL", "5XL", "6XL"],
   bigBottoms: ["44", "46", "48", "50", "52", "54", "56", "58", "60"],
   tallTops: ["LT", "XLT", "2XLT", "3XLT", "4XLT"],
@@ -36,28 +36,34 @@ const colors = (...ids) => ids.map((id) => C[id]);
 
 const SECTIONS = [
   {
+    id: "tall",
+    name: "אופנה לגבוהים",
+    kicker: "TALL",
+    blurb: "אורך שרוול, גוף ורגל מותאמים לגברים גבוהים. חולצות LT עד 4XLT, ומכנסיים באורך ארוך.",
+    sizesHint: "חולצות LT–4XLT · מכנסיים 32L–42L",
+    cats: [
+      { id: "longsleeve", name: "שרוול ארוך" },
+      { id: "shirts", name: "מכופתרות" },
+      { id: "tees", name: "טי שירטים" },
+      { id: "pants", name: "מכנסיים" },
+      { id: "polo", name: "פולו" },
+      { id: "shorts", name: "שורטים" },
+      { id: "jackets", name: "מעילים וג'קטים" },
+      { id: "training-pants", name: "מכנס טרינינג" },
+    ],
+  },
+  {
     id: "shoes",
-    name: "נעליים",
+    name: "נעליים ממידה 48",
     kicker: "SHOES",
-    blurb: "נעליים לגברים החל ממידה 47 ומעלה.",
-    sizesHint: "מידות 47–53",
+    blurb: "נעליים לגברים החל ממידה 48 ומעלה.",
+    sizesHint: "מידות 48–53",
     cats: [
       { id: "fashion", name: "אופנה" },
       { id: "events", name: "לאירועים" },
       { id: "sport", name: "ספורט" },
       { id: "sandals", name: "כפכפים/סנדלים" },
       { id: "birkenstock", name: "בירקנשטוק" },
-    ],
-  },
-  {
-    id: "sale",
-    name: "מבצעים (SALE)",
-    kicker: "SALE",
-    blurb: "כל המוצרים שנמצאים כרגע במבצע. המחיר הישן מחוק, ומחיר המבצע מוצג במקומו.",
-    virtual: true,
-    cats: [
-      { id: "tees", name: "טי שירטים" },
-      { id: "shirts", name: "מכופתרות SALE" },
     ],
   },
   {
@@ -76,23 +82,6 @@ const SECTIONS = [
       { id: "knits", name: "סריגים" },
       { id: "pants", name: "מכנסיים" },
       { id: "shorts", name: "שורטים" },
-    ],
-  },
-  {
-    id: "tall",
-    name: "אופנה לגבוהים",
-    kicker: "TALL",
-    blurb: "אורך שרוול, גוף ורגל מותאמים לגברים גבוהים. חולצות LT עד 4XLT, ומכנסיים באורך ארוך.",
-    sizesHint: "חולצות LT–4XLT · מכנסיים 32L–42L",
-    cats: [
-      { id: "longsleeve", name: "שרוול ארוך" },
-      { id: "shirts", name: "מכופתרות" },
-      { id: "tees", name: "טי שירטים" },
-      { id: "pants", name: "מכנסיים" },
-      { id: "polo", name: "פולו" },
-      { id: "shorts", name: "שורטים" },
-      { id: "jackets", name: "מעילים וג'קטים" },
-      { id: "training-pants", name: "מכנס טרינינג" },
     ],
   },
 ];
@@ -118,10 +107,10 @@ const BASE_PRODUCTS = [
   { id: "jacket-tall", name: "ג'קט בומבר ארוך", section: "tall", category: "jackets", price: 269, sizes: SIZES.tallTops, colors: colors("clay", "black"), image: "images/p07-jacket.jpg", desc: "ג'קט עם שרוול וגוף ארוכים יותר. מוצר לדוגמה לפיילוט בלבד." },
   { id: "sweats-tall", name: "מכנס טרינינג ארוך", section: "tall", category: "training-pants", price: 179, sizes: SIZES.tallBottoms, colors: colors("grey", "black", "navy"), image: "images/p13-sweats.jpg", desc: "מכנס טרינינג באורך רגל ארוך. מוצר לדוגמה לפיילוט בלבד." },
 
-  { id: "shoe-fashion", name: "נעלי אופנה", section: "shoes", category: "fashion", price: 329, sizes: SIZES.shoes, colors: colors("grey", "black", "white"), image: "images/p18-sneakers.jpg", desc: "נעלי אופנה במידות גדולות, החל מ-47. מוצר לדוגמה לפיילוט בלבד." },
-  { id: "shoe-events", name: "נעליים לאירועים", section: "shoes", category: "events", price: 449, sale: { type: "price", value: 349, endDate: "2027-12-31" }, sizes: SIZES.shoes, colors: colors("black", "brown"), image: "images/p17-dress-shoes.jpg", desc: "נעלי עור לאירועים, ממידה 47. מוצר לדוגמה לפיילוט בלבד." },
-  { id: "shoe-sport", name: "נעלי ספורט", section: "shoes", category: "sport", price: 299, sizes: SIZES.shoes, colors: colors("grey", "white", "navy"), image: "images/p18-sneakers.jpg", desc: "נעלי ספורט ממידה 47 ומעלה. מוצר לדוגמה לפיילוט בלבד." },
-  { id: "sandals", name: "כפכפים", section: "shoes", category: "sandals", price: 179, sizes: SIZES.shoes, colors: colors("brown", "black"), image: "images/p19-sandals.jpg", desc: "כפכפי עור נוחים, ממידה 47. מוצר לדוגמה לפיילוט בלבד." },
+  { id: "shoe-fashion", name: "נעלי אופנה", section: "shoes", category: "fashion", price: 329, sizes: SIZES.shoes, colors: colors("grey", "black", "white"), image: "images/p18-sneakers.jpg", desc: "נעלי אופנה במידות גדולות, החל מ-48. מוצר לדוגמה לפיילוט בלבד." },
+  { id: "shoe-events", name: "נעליים לאירועים", section: "shoes", category: "events", price: 449, sale: { type: "price", value: 349, endDate: "2027-12-31" }, sizes: SIZES.shoes, colors: colors("black", "brown"), image: "images/p17-dress-shoes.jpg", desc: "נעלי עור לאירועים, ממידה 48. מוצר לדוגמה לפיילוט בלבד." },
+  { id: "shoe-sport", name: "נעלי ספורט", section: "shoes", category: "sport", price: 299, sizes: SIZES.shoes, colors: colors("grey", "white", "navy"), image: "images/p18-sneakers.jpg", desc: "נעלי ספורט ממידה 48 ומעלה. מוצר לדוגמה לפיילוט בלבד." },
+  { id: "sandals", name: "כפכפים", section: "shoes", category: "sandals", price: 179, sizes: SIZES.shoes, colors: colors("brown", "black"), image: "images/p19-sandals.jpg", desc: "כפכפי עור נוחים, ממידה 48. מוצר לדוגמה לפיילוט בלבד." },
   { id: "sandals-comfort", name: "סנדלי נוחות", section: "shoes", category: "birkenstock", price: 249, sizes: SIZES.shoes, colors: colors("brown", "black", "sand"), image: "images/p19-sandals.jpg", desc: "סנדלי נוחות לדוגמה בקטגוריה זו. המוצר אינו מותג אמיתי ומוצג לפיילוט בלבד." },
 ];
 
@@ -204,6 +193,9 @@ function priceBlock(p, cls = "") {
   }
   return `<span class="price-row ${cls}"><span class="price">${ils(p.price)}</span></span>`;
 }
+function shopPrice(p, cls = "") {
+  return `<span class="price-row ${cls}"><span class="price">${ils(effectivePrice(p))}</span></span>`;
+}
 
 function cartCount() {
   return state.cart.reduce((s, l) => s + l.qty, 0);
@@ -222,6 +214,7 @@ function parseRoute() {
   if (parts.length === 0) return { name: "home" };
   if (parts[0] === "s") return { name: "section", section: parts[1], cat: parts[2] || "all" };
   if (parts[0] === "p") return { name: "product", id: parts[1] };
+  if (parts[0] === "search") return { name: "search", q: decodeURIComponent(parts.slice(1).join("/") || "") };
   if (parts[0] === "contact") return { name: "contact" };
   if (parts[0] === "cart") return { name: "cart" };
   if (parts[0] === "checkout") return { name: "checkout" };
@@ -235,6 +228,55 @@ function parseRoute() {
 
 function go(hash) { location.hash = hash; }
 
+const SIZE_SHORTCUTS = [
+  { id: "LT", label: "LT" },
+  { id: "XLT", label: "XLT" },
+  { id: "2XLT", label: "2XLT" },
+  { id: "shoe-48", label: "נעל 48" },
+  { id: "shoe-49p", label: "נעל 49+" },
+];
+const FEATURED_BEST = ["polo-tall", "pants-tall", "ls-tall", "shoe-fashion", "shoe-events", "oxford-tall"];
+const FEATURED_NEW = ["jacket-tall", "tee-tall", "shoe-sport", "sandals", "sweats-tall", "shorts-tall"];
+
+function shortcutBar() {
+  return `<nav class="size-bar" aria-label="חיפוש מהיר לפי מידה">
+    <span class="size-bar-label">חיפוש לפי מידה</span>
+    <div class="size-bar-chips">
+      ${SIZE_SHORTCUTS.map((s) => `<a href="#/search/${encodeURIComponent(s.id)}">${s.label}</a>`).join("")}
+    </div>
+  </nav>`;
+}
+function productsByIds(ids) {
+  return ids.map(productById).filter(Boolean);
+}
+function filterByShortcut(id) {
+  const all = catalog();
+  if (id === "LT" || id === "XLT" || id === "2XLT") {
+    return all.filter((p) => p.section === "tall" && (p.sizes || []).includes(id));
+  }
+  if (id === "shoe-48") {
+    return all.filter((p) => p.section === "shoes" && (p.sizes || []).includes("48"));
+  }
+  if (id === "shoe-49p") {
+    return all.filter((p) => p.section === "shoes" && (p.sizes || []).some((sz) => Number(sz) >= 49));
+  }
+  return [];
+}
+function shortcutLabel(id) {
+  return SIZE_SHORTCUTS.find((s) => s.id === id)?.label || id;
+}
+function searchProducts(q) {
+  const raw = String(q || "").trim();
+  if (!raw) return [];
+  const shortcut = SIZE_SHORTCUTS.find((s) => s.id === raw || s.id === raw.toUpperCase() || s.label === raw);
+  if (shortcut) return filterByShortcut(shortcut.id);
+  const t = raw.toLowerCase();
+  return catalog().filter((p) => {
+    const blob = [p.name, productMeta(p), p.desc, ...(p.sizes || [])].join(" ").toLowerCase();
+    return blob.includes(t);
+  });
+}
+
 function bagIcon() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-.7 12H6.7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>`;
 }
@@ -243,6 +285,9 @@ function menuIcon() {
 }
 function closeIcon() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+}
+function searchIcon() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>`;
 }
 
 function header() {
@@ -257,6 +302,7 @@ function header() {
           <img src="images/logo.png" alt="Big&amp;Tallmen — MIGHTY HIGH FASHION" width="2983" height="764" />
         </a>
         <div class="header-utils">
+          <a class="icon-btn" href="#/search" aria-label="חיפוש">${searchIcon()}</a>
           <button type="button" class="icon-btn" id="bag-open" aria-label="העגלה${n ? `, ${n} פריטים` : ""}">
             ${bagIcon()}
             ${n ? `<span class="bag-count">${n}</span>` : ""}
@@ -396,7 +442,7 @@ function openQuick(id) {
         <img src="${productImage(p)}" alt="" style="width:90px;height:120px;object-fit:cover;background:var(--bg-soft)">
         <div>
           <div class="line-name">${escapeHtml(p.name)}</div>
-          ${priceBlock(p)}
+          ${shopPrice(p)}
           <p class="muted" style="margin-top:6px">מוצר לדוגמה</p>
           <a href="#/p/${p.id}" style="font-size:12px;border-bottom:1px solid var(--ink)">לעמוד המוצר</a>
         </div>
@@ -467,7 +513,7 @@ function footer() {
         </div>
         <div>
           <h3>צור קשר</h3>
-          <p>${ADDRESS}<br>טלפון: <a href="tel:${PHONE}">${PHONE_DISPLAY}</a><br>וואטסאפ: <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">${PHONE_DISPLAY}</a><br>פקס: 03-6094464<br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+          <p>${ADDRESS}<br>טלפון: <a href="tel:${PHONE}">${PHONE_DISPLAY}</a><br><a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">בירור זמינות מידות בוואטסאפ</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
           <p style="margin-top:8px"><a href="#/contact">לעמוד צור קשר</a> · <a href="#/admin">ניהול דמו</a></p>
         </div>
       </div>
@@ -476,7 +522,8 @@ function footer() {
 }
 
 function renderHome() {
-  const sale = catalog().filter(isOnSale);
+  const best = productsByIds(FEATURED_BEST);
+  const fresh = productsByIds(FEATURED_NEW);
   return `
     ${header()}
     ${drawerHtml()}
@@ -488,47 +535,54 @@ function renderHome() {
             <div class="hero-kicker">MIGHTY HIGH FASHION</div>
             <h1>בגדי גברים במידות גדולות ולגבוהים</h1>
             <div class="hero-links">
-              <a class="hero-btn-solid" href="#/s/big">מידות גדולות</a>
-              <a class="hero-btn-outline" href="#/s/tall">אופנה לגבוהים</a>
-              <a class="hero-btn-outline" href="#/s/shoes">נעליים מ־47</a>
+              <a class="hero-btn-solid" href="#/s/tall">אופנה לגבוהים</a>
+              <a class="hero-btn-outline" href="#/s/shoes">נעליים ממידה 48</a>
+              <a class="hero-btn-outline" href="#/s/big">מידות גדולות</a>
             </div>
           </div>
         </div>
       </section>
-      <div class="chapters">
-        <a class="chapter" href="#/s/tall">
-          <img src="images/chapter-tall.jpg" alt="" />
-          <div class="chapter-cap">
-            <h2>אופנה לגבוהים</h2>
-            <p>אורך שרוול, גוף ורגל מותאמים לגברים גבוהים. חולצות LT עד 4XLT.</p>
-            <span>לקולקציה</span>
-          </div>
-        </a>
-        <a class="chapter" href="#/s/big">
-          <img src="images/chapter-big.jpg" alt="" />
-          <div class="chapter-cap">
-            <h2>מידות גדולות</h2>
-            <p>גזרות רחבות ונוחות. חולצות XL עד 6XL, מכנסיים 44 עד 60.</p>
-            <span>לקולקציה</span>
-          </div>
-        </a>
-      </div>
+      ${shortcutBar()}
+      <a class="chapter chapter-tall chapter-feature" href="#/s/tall">
+        <img src="images/chapter-tall.jpg" alt="" />
+        <div class="chapter-cap">
+          <h2>אופנה לגבוהים</h2>
+          <p>אורך שרוול, גוף ורגל מותאמים לגברים גבוהים. חולצות LT עד 4XLT.</p>
+          <span>לקולקציה</span>
+        </div>
+      </a>
       <a class="band" href="#/s/shoes">
         <img src="images/chapter-shoes.jpg" alt="" />
         <div class="band-cap">
-          <h2>נעליים ממידה 47</h2>
-          <p>אופנה, אירועים, ספורט וסנדלים — לגברים במידות גדולות.</p>
+          <h2>נעליים ממידה 48</h2>
+          <p>אופנה, אירועים, ספורט וסנדלים — לגברים ממידה 48 ומעלה.</p>
           <span>לנעליים</span>
+        </div>
+      </a>
+      <a class="chapter chapter-big" href="#/s/big">
+        <img src="images/chapter-big.jpg" alt="" />
+        <div class="chapter-cap">
+          <h2>מידות גדולות</h2>
+          <p>גזרות רחבות ונוחות. חולצות XL עד 6XL, מכנסיים 44 עד 60.</p>
+          <span>לקולקציה</span>
         </div>
       </a>
       <section class="wrap">
         <div class="sale-strip">
-          <div class="kicker">SALE</div>
-          <h2>מבצעים</h2>
-          <p class="muted">המחיר הישן מחוק. כל המוצרים לדוגמה בלבד.</p>
+          <div class="kicker">BEST SELLERS</div>
+          <h2>הנמכרים ביותר</h2>
+          <p class="muted">פריטים נבחרים לגבוהים ונעליים. כל המוצרים לדוגמה בלבד.</p>
         </div>
         <div class="grid home-grid">
-          ${sale.length ? sale.map(productCard).join("") : "<p class='empty'>אין מבצעים כרגע.</p>"}
+          ${best.map(productCard).join("")}
+        </div>
+        <div class="sale-strip">
+          <div class="kicker">NEW</div>
+          <h2>חדש בקולקציה</h2>
+          <p class="muted">תוספות לגבוהים ולנעליים ממידה 48. כל המוצרים לדוגמה בלבד.</p>
+        </div>
+        <div class="grid home-grid">
+          ${fresh.map(productCard).join("")}
         </div>
       </section>
     </main>
@@ -544,6 +598,47 @@ function sectionProducts(sectionId, catId) {
     return onSale.filter((p) => p.category === catId);
   }
   return all.filter((p) => p.section === sectionId && (catId === "all" || p.category === catId));
+}
+
+
+function renderSearch(q) {
+  const isShortcut = SIZE_SHORTCUTS.some((s) => s.id === q);
+  const list = q ? (isShortcut ? filterByShortcut(q) : searchProducts(q)) : [];
+  const title = !q ? "חיפוש" : isShortcut ? shortcutLabel(q) : `חיפוש: ${escapeHtml(q)}`;
+  return `
+    ${header()}
+    ${drawerHtml()}
+    <main class="wrap" style="padding-bottom:64px">
+      ${crumbs([{ href: "#/", label: "דף הבית" }, { href: "#/search", label: "חיפוש" }].concat(q ? [{ href: "#/search/" + encodeURIComponent(q), label: title }] : []))}
+      <div class="page-head">
+        <h1>${title}</h1>
+        <p>סינון מהיר לפי מידות מפתח, או חיפוש חופשי בשם המוצר.</p>
+      </div>
+      <form class="search-form" id="search-form">
+        <label class="fld">חיפוש
+          <input type="search" name="q" id="search-input" value="${isShortcut ? "" : escapeHtml(q)}" placeholder="שם, קטגוריה או מידה" />
+        </label>
+        <button type="submit" class="btn">חיפוש</button>
+      </form>
+      ${shortcutBar()}
+      <div class="section-head"><span>${q ? list.length + " מוצרים" : "בחרו מידה או חפשו"}</span></div>
+      <div class="grid">
+        ${q ? (list.length ? list.map(productCard).join("") : `<p class="empty">לא נמצאו מוצרים תואמים.</p>`) : ""}
+      </div>
+    </main>
+    ${footer()}
+  `;
+}
+function bindSearch(q) {
+  const form = document.getElementById("search-form");
+  const input = document.getElementById("search-input");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = String(new FormData(form).get("q") || "").trim();
+    go(v ? "#/search/" + encodeURIComponent(v) : "#/search");
+  });
+  if (input && !q) setTimeout(() => input.focus(), 50);
+  else if (input && q && !SIZE_SHORTCUTS.some((s) => s.id === q)) input.focus();
 }
 
 function crumbs(items) {
@@ -594,13 +689,12 @@ function productCard(p) {
       <div class="card-img">
         <a href="#/p/${p.id}"><img src="${productImage(p)}" alt="${escapeHtml(p.name)}" /></a>
         <span class="ribbon">מוצר לדוגמה</span>
-        ${isOnSale(p) ? `<span class="badge-sale">מבצע</span>` : ""}
         <button type="button" class="quick" data-quick="${p.id}">הוספה מהירה</button>
       </div>
       <a class="card-body" href="#/p/${p.id}">
         <div class="card-cat">${escapeHtml(productMeta(p))}</div>
         <div class="card-name">${escapeHtml(p.name)}</div>
-        ${priceBlock(p)}
+        ${shopPrice(p)}
       </a>
     </article>
   `;
@@ -624,17 +718,15 @@ function renderProduct(id) {
           <div class="product-img">
             <img id="main-photo" src="${imgs[0]}" alt="${escapeHtml(p.name)}" />
             <span class="ribbon">מוצר לדוגמה</span>
-            ${isOnSale(p) ? `<span class="badge-sale">מבצע</span>` : ""}
           </div>
           ${imgs.length > 1 ? `<div class="thumbs" id="thumbs">${imgs.map((src, i) => `<button type="button" class="${i === 0 ? "is-on" : ""}" data-src="${src}"><img src="${src}" alt=""></button>`).join("")}</div>` : ""}
         </div>
         <div class="product-info">
           <div class="card-cat">${escapeHtml(productMeta(p))}</div>
           <h1>${escapeHtml(p.name)}</h1>
-          ${priceBlock(p)} <span class="muted">כולל מע״מ (להמחשה)</span>
+          ${shopPrice(p)} <span class="muted">כולל מע״מ (להמחשה)</span>
           <p class="desc">${escapeHtml(p.desc || "")}</p>
           ${section?.sizesHint ? `<p class="muted">מידות במדור זה: ${escapeHtml(section.sizesHint)}</p>` : ""}
-          ${isOnSale(p) && p.sale.endDate ? `<p class="muted">המבצע עד ${escapeHtml(p.sale.endDate)}</p>` : ""}
           <div class="field-label">צבע</div>
           <div class="swatches" id="colors">
             ${(p.colors || []).map((c, i) => `<button type="button" class="swatch${i === 0 ? " is-on" : ""}" data-color="${c.id}" style="background:${c.hex}" title="${escapeHtml(c.name)}" aria-label="${escapeHtml(c.name)}"></button>`).join("")}
@@ -968,10 +1060,8 @@ function renderContact() {
           <p>החנות מיועדת לגברים בגובה 1.90 מטר ומעלה, או לגברים במידות גדולות. בעל החנות, מיכה פוקס (גובה 2.04 מטר), הקים אותה כדי לתת מענה הולם ללבוש ולהנעלה — בלי להתפשר על סגנון ואיכות.</p>
           <p style="margin-top:14px"><strong>כתובת:</strong> ${ADDRESS}</p>
           <p><strong>טלפון:</strong> <a href="tel:${PHONE}">${PHONE_DISPLAY}</a></p>
-          <p><strong>וואטסאפ:</strong> <a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">${PHONE_DISPLAY}</a></p>
-          <p style="margin:12px 0 16px"><a class="btn btn-ghost" href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">שליחת הודעה בוואטסאפ</a></p>
-          <p><strong>פקס:</strong> 03-6094464</p>
           <p><strong>דוא״ל:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+          <p style="margin:16px 0 0"><a class="btn btn-ghost" href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">בירור זמינות מידות בוואטסאפ</a></p>
         </div>
         <form class="panel form" id="contact-form">
           <label class="fld">שם מלא * <input name="name" required autocomplete="name" /></label>
@@ -1329,6 +1419,7 @@ function render(opts = {}) {
   const app = document.getElementById("app");
   if (!opts.skipScroll) window.scrollTo(0, 0);
   if (route.name === "home") app.innerHTML = renderHome();
+  else if (route.name === "search") { app.innerHTML = renderSearch(route.q); bindSearch(route.q); }
   else if (route.name === "section") app.innerHTML = renderSection(route.section, route.cat);
   else if (route.name === "product") {
     const p = productById(route.id);
