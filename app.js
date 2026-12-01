@@ -253,7 +253,7 @@ function header() {
       <div class="wrap header-row">
         <button type="button" class="icon-btn menu-btn" id="menu-open" aria-label="תפריט">${menuIcon()}</button>
         <a class="logo" href="#/" aria-label="${STORE_NAME} — חזרה לדף הבית">
-          <img src="images/logo.png" alt="Big&amp;Tallmen — MIGHTY HIGH FASHION" />
+          <img src="images/logo.png" alt="Big&amp;Tallmen — MIGHTY HIGH FASHION" width="2983" height="764" />
         </a>
         <div class="header-utils">
           <button type="button" class="icon-btn" id="bag-open" aria-label="העגלה${n ? `, ${n} פריטים` : ""}">
@@ -483,13 +483,13 @@ function renderHome() {
       <section class="hero">
         <img src="images/hero.jpg" alt="" />
         <div class="hero-overlay">
-          <div>
+          <div class="hero-copy">
             <div class="hero-kicker">MIGHTY HIGH FASHION</div>
             <h1>בגדי גברים במידות גדולות ולגבוהים</h1>
             <div class="hero-links">
-              <a href="#/s/big">מידות גדולות</a>
-              <a href="#/s/tall">אופנה לגבוהים</a>
-              <a href="#/s/shoes">נעליים מ־47</a>
+              <a class="hero-btn-solid" href="#/s/big">מידות גדולות</a>
+              <a class="hero-btn-outline" href="#/s/tall">אופנה לגבוהים</a>
+              <a class="hero-btn-outline" href="#/s/shoes">נעליים מ־47</a>
             </div>
           </div>
         </div>
