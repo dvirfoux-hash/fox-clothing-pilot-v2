@@ -6,6 +6,7 @@
   --bg-soft: #f6f6f5;
   --sale: #9a1b1b;
   --teal: #4a8a9e;
+  --teal-soft: #f6f6f5;
   --font: "Heebo", "Helvetica Neue", Arial, sans-serif;
   --serif: "Noto Serif Hebrew", "Times New Roman", serif;
   --header-h: 72px;
@@ -503,3 +504,13 @@ th { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 5
 
 /* [hidden] must win over display:flex / display:grid author rules */
 [hidden] { display: none !important; }
+
+.announce { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .announce { letter-spacing: 0.06em; } }
+.bag-page-link {
+  display: block; text-align: center; margin-top: 12px;
+  font-size: 12px; letter-spacing: .1em; color: var(--muted);
+}
+.bag-page-link:hover { color: var(--ink); }
+.line .remove { display: block; }
+.bag .line { align-items: start; }

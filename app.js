@@ -248,7 +248,7 @@ function header() {
   const n = cartCount();
   const route = parseRoute();
   return `
-    <div class="announce">פיילוט עיצובי · מוצרים לדוגמה · אין סליקה אמיתית · <a href="tel:${PHONE}">${PHONE_DISPLAY}</a></div>
+    <div class="announce">פיילוט עיצובי · מוצרים לדוגמה · אין סליקה אמיתית</div>
     <header class="header">
       <div class="wrap header-row">
         <button type="button" class="icon-btn menu-btn" id="menu-open" aria-label="תפריט">${menuIcon()}</button>
@@ -313,7 +313,7 @@ function drawerHtml() {
           <div class="summary-row"><span>ביניים</span><span>${ils(sub)}</span></div>
           <div class="summary-row muted"><span>משלוח</span><span>יחושב בקופה</span></div>
           <a class="btn btn-block" href="#/checkout" style="margin-top:14px" id="bag-checkout">לקופה</a>
-          <a class="btn btn-ghost btn-block" href="#/cart" style="margin-top:8px">לעמוד העגלה</a>
+          <a href="#/cart" class="bag-page-link">לעמוד העגלה</a>
         ` : `<a class="btn btn-block" href="#/">המשך בקנייה</a>`}
       </div>
     </aside>
