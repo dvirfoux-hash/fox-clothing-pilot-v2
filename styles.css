@@ -500,3 +500,6 @@ th { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-weight: 5
 .grid > .empty, .home-grid .empty { grid-column: 1 / -1; }
 .card-img > a, .card-img > a img { width: 100%; height: 100%; display: block; }
 .card-img > a { position: absolute; inset: 0; }
+
+/* [hidden] must win over display:flex / display:grid author rules */
+[hidden] { display: none !important; }
